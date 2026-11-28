@@ -1,0 +1,441 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VendorHub - Discover and book the best wedding vendors.">
+    <title>VendorHub - Wedding Vendor Marketplace</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">🎪 VendorHub</a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#vendors">Find Vendors</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><button id="login-nav" class="btn btn-outline">Login</button></li>
+                    <li><button id="register-nav" class="btn btn-primary">Register</button></li>
+                    <li><button id="dashboard-nav" class="btn btn-outline">Dashboard</button></li>
+                    <li><button id="logout-btn" class="btn btn-outline">Logout</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Home -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <div class="container hero-content">
+                    <span class="hero-tag">Make Your Dream Wedding Come True</span>
+                    <h1>Find the Perfect Vendors for Your Special Day</h1>
+                    <p>Discover venues, photographers, caterers, decorators and more in one place.</p>
+
+                    <form id="hero-search" class="hero-search">
+                        <input type="text" id="hero-search-input" placeholder="Search wedding vendors...">
+                        <select id="hero-category">
+                            <option value="">All Categories</option>
+                            <option value="Venues">Venues</option>
+                            <option value="Photographers">Photographers</option>
+                            <option value="Caterers">Caterers</option>
+                            <option value="Florists">Florists</option>
+                            <option value="Makeup Artists">Makeup Artists</option>
+                            <option value="DJs">DJs</option>
+                            <option value="Planners">Wedding Planners</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="container section-padding">
+                <div class="section-heading">
+                    <span>Explore</span>
+                    <h2>Popular Vendor Categories</h2>
+                    <p>Everything you need to plan your perfect wedding.</p>
+                </div>
+                <div id="home-categories" class="category-grid"></div>
+            </div>
+
+            <div class="container section-padding">
+                <div class="section-heading">
+                    <span>Handpicked for you</span>
+                    <h2>Featured Vendors</h2>
+                </div>
+                <div id="featured-vendors" class="vendor-grid"></div>
+                <div class="center">
+                    <button class="btn btn-primary" data-page="vendors">Explore All Vendors</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section id="categories" class="page-section">
+            <div class="container section-padding">
+                <div class="section-heading">
+                    <span>Browse Services</span>
+                    <h1>Wedding Vendor Categories</h1>
+                </div>
+                <div id="all-categories" class="category-grid"></div>
+            </div>
+        </section>
+
+        <!-- Vendor Listings -->
+        <section id="vendors" class="page-section">
+            <div class="container section-padding">
+                <div class="section-heading">
+                    <span>Discover professionals</span>
+                    <h1>Find Your Wedding Vendors</h1>
+                    <p>Search, filter and compare wedding service providers.</p>
+                </div>
+
+                <div class="filter-panel">
+                    <input type="search" id="vendor-search" placeholder="Search vendor name or service...">
+
+                    <select id="filter-category">
+                        <option value="">All Categories</option>
+                        <option>Venues</option>
+                        <option>Photographers</option>
+                        <option>Caterers</option>
+                        <option>Florists</option>
+                        <option>Makeup Artists</option>
+                        <option>DJs</option>
+                        <option>Planners</option>
+                    </select>
+
+                    <input type="text" id="filter-location" placeholder="Location">
+                    <select id="filter-rating">
+                        <option value="">Any Rating</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="4.5">4.5+ Stars</option>
+                    </select>
+
+                    <select id="sort-vendors">
+                        <option value="default">Sort By</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+
+                <div id="vendor-list" class="vendor-grid"></div>
+                <p id="vendor-empty" class="empty-message" hidden>No vendors found.</p>
+            </div>
+        </section>
+
+        <!-- Vendor Details -->
+        <section id="vendor-details" class="page-section">
+            <div class="container section-padding">
+                <div id="vendor-detail-content"></div>
+            </div>
+        </section>
+
+        <!-- Booking -->
+        <section id="booking" class="page-section">
+            <div class="container section-padding narrow-container">
+                <div class="section-heading">
+                    <span>Reserve a service</span>
+                    <h1>Book a Vendor</h1>
+                </div>
+
+                <form id="booking-form" class="form-card">
+                    <input type="hidden" id="booking-vendor-id">
+
+                    <label for="booking-vendor">Vendor</label>
+                    <input type="text" id="booking-vendor" readonly>
+
+                    <label for="booking-service">Service</label>
+                    <select id="booking-service" required>
+                        <option value="">Select Service</option>
+                    </select>
+
+                    <label for="booking-date">Event Date</label>
+                    <input type="date" id="booking-date" required>
+
+                    <label for="booking-package">Package</label>
+                    <select id="booking-package" required>
+                        <option value="">Select Package</option>
+                    </select>
+
+                    <label for="booking-guests">Number of Guests</label>
+                    <input type="number" id="booking-guests" min="1" placeholder="Number of guests">
+
+                    <label for="booking-notes">Additional Requirements</label>
+                    <textarea id="booking-notes" rows="4" placeholder="Tell the vendor about your requirements"></textarea>
+
+                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Booking Confirmation -->
+        <section id="booking-confirmation" class="page-section">
+            <div class="container section-padding">
+                <div id="confirmation-content" class="form-card"></div>
+            </div>
+        </section>
+
+        <!-- Login -->
+        <section id="login" class="page-section">
+            <div class="container section-padding narrow-container">
+                <div class="section-heading">
+                    <span>Welcome back</span>
+                    <h1>Login to VendorHub</h1>
+                </div>
+
+                <form id="login-form" class="form-card">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="Enter email">
+
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="Enter password">
+
+                    <label for="login-role">Login As</label>
+                    <select id="login-role" required>
+                        <option value="customer">Customer</option>
+                        <option value="vendor">Vendor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <p>Don't have an account? <a href="#register" data-page="register">Register here</a></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Registration -->
+        <section id="register" class="page-section">
+            <div class="container section-padding narrow-container">
+                <div class="section-heading">
+                    <span>Join our marketplace</span>
+                    <h1>Create an Account</h1>
+                </div>
+
+                <form id="register-form" class="form-card">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" required placeholder="Enter full name">
+
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" required placeholder="Enter email">
+
+                    <label for="register-phone">Phone Number</label>
+                    <input type="tel" id="register-phone" placeholder="Enter phone number">
+
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" minlength="6" required placeholder="Create password">
+
+                    <label for="register-role">Register As</label>
+                    <select id="register-role" required>
+                        <option value="customer">Customer</option>
+                        <option value="vendor">Vendor</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Customer Dashboard -->
+        <section id="customer-dashboard" class="page-section">
+            <div class="container section-padding">
+                <div class="section-heading">
+                    <span>My Account</span>
+                    <h1>Customer Dashboard</h1>
+                </div>
+
+                <div id="customer-profile" class="dashboard-panel"></div>
+
+                <h2>My Bookings</h2>
+                <div id="customer-bookings" class="table-wrapper"></div>
+
+                <h2>My Favorites</h2>
+                <div id="customer-favorites" class="vendor-grid"></div>
+
+                <h2>Recommended Vendors</h2>
+                <div id="customer-recommendations" class="vendor-grid"></div>
+            </div>
+        </section>
+
+        <!-- Vendor Dashboard -->
+        <section id="vendor-dashboard" class="page-section">
+            <div class="container section-padding">
+                <div class="section-heading">
+                    <span>Vendor workspace</span>
+                    <h1>Vendor Dashboard</h1>
+                </div>
+
+                <div id="vendor-dashboard-stats" class="stats-grid"></div>
+
+                <div class="dashboard-panel">
+                    <h2>Manage My Listing</h2>
+                    <form id="vendor-profile-form" class="form-grid">
+                        <input type="hidden" id="edit-vendor-id">
+
+                        <label>Business Name
+                            <input type="text" id="vendor-business-name" required>
+                        </label>
+
+                        <label>Category
+                            <select id="vendor-business-category" required>
+                                <option>Venues</option>
+                                <option>Photographers</option>
+                                <option>Caterers</option>
+                                <option>Florists</option>
+                                <option>Makeup Artists</option>
+                                <option>DJs</option>
+                                <option>Planners</option>
+                            </select>
+                        </label>
+
+                        <label>Location
+                            <input type="text" id="vendor-business-location" required>
+                        </label>
+
+                        <label>Starting Price (₹)
+                            <input type="number" id="vendor-business-price" min="0" required>
+                        </label>
+
+                        <label>Services (comma separated)
+                            <input type="text" id="vendor-business-services">
+                        </label>
+
+                        <label>Image URL
+                            <input type="url" id="vendor-business-image">
+                        </label>
+
+                        <label class="full-width">Description
+                            <textarea id="vendor-business-description" rows="4"></textarea>
+                        </label>
+
+                        <button type="submit" class="btn btn-primary">Save Listing</button>
+                    </form>
+                </div>
+
+                <h2>My Booking Requests</h2>
+                <div id="vendor-bookings" class="table-wrapper"></div>
+
+                <h2>My Reviews</h2>
+                <div id="vendor-reviews" class="review-list"></div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin-dashboard" class="page-section">
+            <div class="container section-padding">
+                <div class="section-heading">
+                    <span>Administration</span>
+                    <h1>Admin Dashboard</h1>
+                    <p>Manage the VendorHub marketplace.</p>
+                </div>
+
+                <div id="admin-stats" class="stats-grid"></div>
+
+                <div class="admin-section">
+                    <h2>Manage Vendors</h2>
+                    <div id="admin-vendors" class="table-wrapper"></div>
+                </div>
+
+                <div class="admin-section">
+                    <h2>Manage Users</h2>
+                    <div id="admin-users" class="table-wrapper"></div>
+                </div>
+
+                <div class="admin-section">
+                    <h2>Manage Bookings</h2>
+                    <div id="admin-bookings" class="table-wrapper"></div>
+                </div>
+
+                <div class="admin-section">
+                    <h2>Manage Reviews</h2>
+                    <div id="admin-reviews" class="table-wrapper"></div>
+                </div>
+
+                <div class="admin-section">
+                    <h2>Manage Categories</h2>
+                    <form id="category-form" class="inline-form">
+                        <input type="text" id="new-category" placeholder="New category name" required>
+                        <button type="submit" class="btn btn-primary">Add Category</button>
+                    </form>
+                    <div id="admin-categories"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishlist -->
+        <section id="wishlist" class="page-section">
+            <div class="container section-padding">
+                <div class="section-heading">
+                    <span>Saved vendors</span>
+                    <h1>My Favorites</h1>
+                </div>
+                <div id="wishlist-vendors" class="vendor-grid"></div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="page-section">
+            <div class="container section-padding">
+                <div class="section-heading">
+                    <span>About us</span>
+                    <h1>Making Wedding Planning Easier</h1>
+                </div>
+                <p>VendorHub connects couples with wedding professionals. Discover, compare and book wedding vendors from one convenient marketplace.</p>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="page-section">
+            <div class="container section-padding narrow-container">
+                <div class="section-heading">
+                    <span>Get in touch</span>
+                    <h1>Contact Us</h1>
+                </div>
+
+                <form id="contact-form" class="form-card">
+                    <label>Your Name</label>
+                    <input type="text" required>
+
+                    <label>Email Address</label>
+                    <input type="email" required>
+
+                    <label>Message</label>
+                    <textarea rows="5" required></textarea>
+
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h2>🎪 VendorHub</h2>
+            <p>Making your special day unforgettable.</p>
+            <p>&copy; 2026 VendorHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
